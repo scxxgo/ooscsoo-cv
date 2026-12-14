@@ -1,25 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ooscsoo.cv</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rui 的博客</title>
 <style>
-  html, body { margin: 0; height: 100%; }
-  body {
-    background: #000 url("bg.jpg") center / cover no-repeat;
-    font: 14px/1.6 system-ui, sans-serif;
-  }
-  .label {
-    position: fixed; left: 0; right: 0; bottom: 18px;
-    text-align: center; color: rgba(255,255,255,.55);
-    letter-spacing: .2em; font-size: 13px;
-    text-shadow: 0 1px 8px rgba(0,0,0,.8);
-    user-select: none;
-  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, "Songti SC", "SimSun", serif; color:#222; background:#fdfdfb; line-height:1.9; }
+  .wrap { max-width:680px; margin:0 auto; padding:64px 24px 80px; }
+  header { text-align:center; margin-bottom:56px; }
+  header h1 { font-size:32px; font-weight:normal; letter-spacing:4px; }
+  header p { color:#888; font-size:14px; margin-top:10px; letter-spacing:2px; }
+  nav { text-align:center; margin-bottom:56px; font-size:14px; }
+  nav a { color:#555; text-decoration:none; margin:0 14px; }
+  nav a:hover { color:#000; }
+  article { margin-bottom:48px; padding-bottom:40px; border-bottom:1px solid #eee; }
+  article h2 { font-size:22px; font-weight:normal; margin-bottom:8px; }
+  article h2 a { color:#222; text-decoration:none; }
+  article h2 a:hover { text-decoration:underline; }
+  .date { color:#aaa; font-size:13px; margin-bottom:14px; }
+  article p { color:#444; font-size:16px; }
+  footer { text-align:center; color:#bbb; font-size:13px; margin-top:64px; }
 </style>
 </head>
 <body>
-<div class="label">ooscsoo.cv</div>
+<div class="wrap">
+  <header>
+    <h1>Rui 的博客</h1>
+    <p>记录生活，慢慢来</p>
+  </header>
+  <nav>
+    <a href="#">首页</a><a href="#">文章</a><a href="#">关于</a>
+  </nav>
+
+  <article>
+    <h2><a href="#">第一篇文章</a></h2>
+    <div class="date">2026-12-14</div>
+    <p>博客建好了。以后想写什么，就往这里加。</p>
+  </article>
+
+  <footer>© 2026 Rui · ooscsoo.cv</footer>
+</div>
 </body>
 </html>
