@@ -67,6 +67,20 @@
   .quote{margin:6px 0 40px;padding:22px 28px;border-left:3px solid var(--accent);background:rgba(176,58,46,.05);font-style:italic;color:#5d554a;font-size:16px}
   .avatar{width:76px;height:76px;border-radius:50%;background:var(--accent);color:#fdf8ef;font-size:34px;line-height:76px;text-align:center;margin:0 auto 22px;box-shadow:0 4px 16px rgba(176,58,46,.35)}
   footer::before{content:"❦";display:block;margin-bottom:10px;color:#c9bfa8}
+
+  .hero{margin:34px 0 8px;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(120,90,60,.22);position:relative}
+  .hero img{width:100%;height:300px;object-fit:cover;display:block;filter:saturate(.92) brightness(1.02)}
+  .hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 14px;color:#fff;font-size:14px;letter-spacing:2px;background:linear-gradient(transparent,rgba(40,30,20,.55))}
+  .btn{display:inline-block;margin-top:16px;padding:7px 22px;border:1px solid var(--accent);border-radius:22px;color:var(--accent);font-size:14px;cursor:pointer;transition:all .25s;background:transparent}
+  .btn:hover{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(176,58,46,.35);transform:translateY(-1px)}
+  .btn.solid{background:var(--accent);color:#fff}
+  .btn.solid:hover{opacity:.88}
+  #top{position:fixed;right:26px;bottom:26px;width:46px;height:46px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(176,58,46,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+  #top.show{opacity:.92;pointer-events:auto}
+  #top:hover{opacity:1;transform:translateY(-2px)}
+  .about img{width:100%;border-radius:16px;margin:8px 0 26px;box-shadow:0 8px 26px rgba(120,90,60,.2)}
+  .thumb{float:right;width:132px;height:96px;object-fit:cover;border-radius:12px;margin:6px 0 10px 20px;box-shadow:0 4px 14px rgba(120,90,60,.18)}
+  @media(max-width:560px){.thumb{display:none}.hero img{height:200px}}
 </style>
 </head>
 <body>
@@ -82,6 +96,7 @@
     <a data-v="arch" onclick="go('arch')">归档</a>
     <a data-v="about" onclick="go('about')">关于我</a>
   </nav>
+  <figure class="hero"><img src="bg.jpg" alt="猫"><figcaption>ooscsoo.cv · Rui 的自留地</figcaption></figure>
   <main id="main"></main>
   <footer>© 2026 Rui · ooscsoo.cv</footer>
 </div>
@@ -90,7 +105,7 @@ const POSTS_RAW = [{"date": "2026-11-01", "cat": "随笔", "title": "博客开�
 const POSTS = POSTS_RAW.slice().sort((a,b)=>b.date.localeCompare(a.date));
 const main = document.getElementById('main');
 function setNav(v){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));}
-function postItem(p,i){return `<article class="post"><div class="meta">${p.date} · <span class="cat" onclick="go('cats','${p.cat}')">${p.cat}</span></div><h2><a onclick="openPost(${i})">${p.title}</a></h2><p>${p.excerpt}</p><span class="more" onclick="openPost(${i})">继续阅读 →</span></article>`;}
+function postItem(p,i){return `<article class="post">${i%3===0?'<img class="thumb" src="bg.jpg" alt="">':''}<div class="meta">${p.date} · <span class="cat" onclick="go('cats','${p.cat}')">${p.cat}</span></div><h2><a onclick="openPost(${i})">${p.title}</a></h2><p>${p.excerpt}</p><button class="btn" onclick="openPost(${i})">阅读全文</button></article>`;}
 function go(v,arg){
   setNav(v); window.scrollTo(0,0);
   if(v==='home'){ main.innerHTML = `<div class="quote">日子慢慢过，字慢慢写。—— 写在博客开张这天</div>` + POSTS.map(postItem).join('<div class="divider">· · ·</div>'); }
@@ -106,14 +121,16 @@ function go(v,arg){
     main.innerHTML = `<div class="arch">${Object.keys(years).sort().reverse().map(y=>`<h3>${y} 年</h3><ul>${years[y].map(([p,i])=>`<li><span class="d">${p.date.slice(5)}</span><a onclick="openPost(${i})">${p.title}</a></li>`).join('')}</ul>`).join('')}</div>`;
   }
   else if(v==='about'){
-    main.innerHTML = `<div class="about"><div class="avatar">R</div><p>你好，我是 Rui。</p><p>喜欢折腾域名、工具和各种小玩意儿，也喜欢安安静静看论坛。这个博客是我的自留地，记录日常和折腾的心得。</p><p>写得不多，但都是真的。路过的话，坐坐再走。</p></div>`;
+    main.innerHTML = `<div class="about"><div class="avatar">R</div><img src="bg.jpg" alt="猫"><p>你好，我是 Rui。</p><p>喜欢折腾域名、工具和各种小玩意儿，也喜欢安安静静看论坛。这个博客是我的自留地，记录日常和折腾的心得。</p><p>写得不多，但都是真的。路过的话，坐坐再走。</p></div>`;
   }
 }
 function openPost(i){
   const p=POSTS[i]; setNav(''); window.scrollTo(0,0);
-  main.innerHTML = `<article class="full"><div class="meta">${p.date} · <span class="cat" onclick="go('cats','${p.cat}')">${p.cat}</span></div><h2>${p.title}</h2><div class="body">${p.body.split('\n\n').map(t=>`<p>${t}</p>`).join('')}</div><span class="back" onclick="go('home')">← 返回首页</span></article>`;
+  main.innerHTML = `<article class="full"><div class="meta">${p.date} · <span class="cat" onclick="go('cats','${p.cat}')">${p.cat}</span></div><h2>${p.title}</h2><div class="body">${p.body.split('\n\n').map(t=>`<p>${t}</p>`).join('')}</div><button class="btn solid" onclick="go('home')">← 返回首页</button></article>`;
 }
 go('home');
 </script>
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+<script>addEventListener("scroll",()=>document.getElementById("top").classList.toggle("show",scrollY>420));</script>
 </body>
 </html>
