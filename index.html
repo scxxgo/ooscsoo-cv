@@ -44,6 +44,29 @@
   .cats span:hover,.cats span.on{border-color:var(--accent);color:var(--accent)}
   footer{text-align:center;color:#b3ab9c;font-size:13px;margin-top:72px;letter-spacing:1px}
   @media(max-width:560px){header.site h1{font-size:28px}article.post h2{font-size:20px}}
+
+  body{background:#f3eee5;background-image:radial-gradient(#e7dfcf 1px,transparent 1px);background-size:22px 22px}
+  .wrap{background:rgba(253,250,244,.92);box-shadow:0 0 60px rgba(120,100,70,.12);border-left:1px solid #e8e0cf;border-right:1px solid #e8e0cf}
+  header.site{position:relative}
+  header.site::before{content:"❦";display:block;color:var(--accent);font-size:22px;margin-bottom:14px;opacity:.85}
+  header.site h1{text-shadow:0 1px 0 #fff}
+  .rule{position:relative}
+  .rule::before,.rule::after{content:"◆";position:absolute;top:-7px;font-size:9px;color:var(--accent)}
+  .rule::before{left:-18px}.rule::after{right:-18px}
+  nav.main{border-top:1px solid var(--line);border-bottom:3px double var(--line);padding:14px 0}
+  nav.main a{letter-spacing:2px}
+  article.post{position:relative;padding-left:22px;transition:background .25s}
+  article.post::before{content:"";position:absolute;left:0;top:38px;bottom:38px;width:3px;background:linear-gradient(var(--accent),transparent);opacity:.55;border-radius:2px}
+  article.post:hover{background:rgba(176,58,46,.035)}
+  article.post:first-of-type h2{font-size:30px}
+  .meta .cat{border:1px solid rgba(176,58,46,.45);border-radius:12px;padding:1px 10px;margin-left:4px}
+  .meta .cat:hover{background:var(--accent);color:#fff}
+  article.post p::first-letter{font-size:1.35em;color:var(--accent)}
+  .divider{text-align:center;color:#c9bfa8;letter-spacing:12px;margin:8px 0 -18px;font-size:12px}
+  .full .body p:first-of-type::first-letter{font-size:2.6em;float:left;line-height:1;padding:4px 10px 0 0;color:var(--accent)}
+  .quote{margin:6px 0 40px;padding:22px 28px;border-left:3px solid var(--accent);background:rgba(176,58,46,.05);font-style:italic;color:#5d554a;font-size:16px}
+  .avatar{width:76px;height:76px;border-radius:50%;background:var(--accent);color:#fdf8ef;font-size:34px;line-height:76px;text-align:center;margin:0 auto 22px;box-shadow:0 4px 16px rgba(176,58,46,.35)}
+  footer::before{content:"❦";display:block;margin-bottom:10px;color:#c9bfa8}
 </style>
 </head>
 <body>
@@ -69,7 +92,7 @@ function setNav(v){document.querySelectorAll('#nav a').forEach(a=>a.classList.to
 function postItem(p,i){return `<article class="post"><div class="meta">${p.date} · <span class="cat" onclick="go('cats','${p.cat}')">${p.cat}</span></div><h2><a onclick="openPost(${i})">${p.title}</a></h2><p>${p.excerpt}</p><span class="more" onclick="openPost(${i})">继续阅读 →</span></article>`;}
 function go(v,arg){
   setNav(v); window.scrollTo(0,0);
-  if(v==='home'){ main.innerHTML = POSTS.map(postItem).join(''); }
+  if(v==='home'){ main.innerHTML = `<div class="quote">日子慢慢过，字慢慢写。—— 写在博客开张这天</div>` + POSTS.map(postItem).join('<div class="divider">· · ·</div>'); }
   else if(v==='cats'){
     const cats=[...new Set(POSTS.map(p=>p.cat))];
     const cur=arg||cats[0];
@@ -82,7 +105,7 @@ function go(v,arg){
     main.innerHTML = `<div class="arch">${Object.keys(years).sort().reverse().map(y=>`<h3>${y} 年</h3><ul>${years[y].map(([p,i])=>`<li><span class="d">${p.date.slice(5)}</span><a onclick="openPost(${i})">${p.title}</a></li>`).join('')}</ul>`).join('')}</div>`;
   }
   else if(v==='about'){
-    main.innerHTML = `<div class="about"><p>你好，我是 Rui。</p><p>喜欢折腾域名、工具和各种小玩意儿，也喜欢安安静静看论坛。这个博客是我的自留地，记录日常和折腾的心得。</p><p>写得不多，但都是真的。路过的话，坐坐再走。</p></div>`;
+    main.innerHTML = `<div class="about"><div class="avatar">R</div><p>你好，我是 Rui。</p><p>喜欢折腾域名、工具和各种小玩意儿，也喜欢安安静静看论坛。这个博客是我的自留地，记录日常和折腾的心得。</p><p>写得不多，但都是真的。路过的话，坐坐再走。</p></div>`;
   }
 }
 function openPost(i){
