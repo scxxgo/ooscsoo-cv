@@ -5,41 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rui 的博客</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: Georgia, "Songti SC", "SimSun", serif; color:#222; background:#fdfdfb; line-height:1.9; }
-  .wrap { max-width:680px; margin:0 auto; padding:64px 24px 80px; }
-  header { text-align:center; margin-bottom:56px; }
-  header h1 { font-size:32px; font-weight:normal; letter-spacing:4px; }
-  header p { color:#888; font-size:14px; margin-top:10px; letter-spacing:2px; }
-  nav { text-align:center; margin-bottom:56px; font-size:14px; }
-  nav a { color:#555; text-decoration:none; margin:0 14px; }
-  nav a:hover { color:#000; }
-  article { margin-bottom:48px; padding-bottom:40px; border-bottom:1px solid #eee; }
-  article h2 { font-size:22px; font-weight:normal; margin-bottom:8px; }
-  article h2 a { color:#222; text-decoration:none; }
-  article h2 a:hover { text-decoration:underline; }
-  .date { color:#aaa; font-size:13px; margin-bottom:14px; }
-  article p { color:#444; font-size:16px; }
-  footer { text-align:center; color:#bbb; font-size:13px; margin-top:64px; }
+  :root{--accent:#b03a2e;--ink:#222;--muted:#888;--line:#eee}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,"Songti SC","SimSun",serif;color:var(--ink);background:#fdfdfb;line-height:1.9}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px 80px}
+  header.site{text-align:center;padding:72px 0 28px}
+  header.site h1{font-size:36px;font-weight:normal;letter-spacing:6px}
+  header.site h1 a:hover{color:var(--accent)}
+  header.site p{color:var(--muted);font-size:14px;margin-top:12px;letter-spacing:3px}
+  .rule{width:48px;height:2px;background:var(--accent);margin:26px auto 0}
+  nav.main{text-align:center;padding:22px 0 8px;font-size:15px}
+  nav.main a{margin:0 16px;color:#555;cursor:pointer}
+  nav.main a:hover,nav.main a.on{color:var(--accent)}
+  main{margin-top:44px}
+  article.post{padding:34px 0;border-bottom:1px solid var(--line)}
+  article.post:first-child{padding-top:6px}
+  .meta{font-size:13px;color:#aaa;letter-spacing:1px}
+  .meta .cat{color:var(--accent);cursor:pointer}
+  article.post h2{font-size:24px;font-weight:normal;margin:8px 0 10px;line-height:1.5}
+  article.post h2 a{cursor:pointer}
+  article.post h2 a:hover{color:var(--accent)}
+  article.post p{color:#444;font-size:16px}
+  .more{display:inline-block;margin-top:14px;font-size:14px;color:var(--accent);cursor:pointer}
+  .more:hover{text-decoration:underline}
+  .full h2{font-size:30px;font-weight:normal;line-height:1.5;margin:10px 0 6px}
+  .full .body{margin-top:28px;font-size:17px;color:#333}
+  .full .body p{margin-bottom:22px;text-indent:2em}
+  .back{display:inline-block;margin-top:40px;color:var(--accent);font-size:14px;cursor:pointer}
+  .back:hover{text-decoration:underline}
+  .arch h3{font-size:20px;font-weight:normal;margin:34px 0 14px;color:var(--accent)}
+  .arch li{list-style:none;padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:18px}
+  .arch .d{color:#aaa;font-size:14px;min-width:92px}
+  .arch a{cursor:pointer}.arch a:hover{color:var(--accent)}
+  .about p{margin-bottom:20px;font-size:17px;color:#333;text-indent:2em}
+  .cats{text-align:center;margin-bottom:10px}
+  .cats span{display:inline-block;margin:6px;padding:4px 16px;border:1px solid #ddd;border-radius:20px;font-size:14px;color:#555;cursor:pointer}
+  .cats span:hover,.cats span.on{border-color:var(--accent);color:var(--accent)}
+  footer{text-align:center;color:#bbb;font-size:13px;margin-top:72px;letter-spacing:1px}
+  @media(max-width:560px){header.site h1{font-size:28px}article.post h2{font-size:20px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Rui 的博客</h1>
-    <p>记录生活，慢慢来</p>
+  <header class="site">
+    <h1><a onclick="go('home')">Rui 的博客</a></h1>
+    <p>记录生活 · 慢慢来</p>
+    <div class="rule"></div>
   </header>
-  <nav>
-    <a href="#">首页</a><a href="#">文章</a><a href="#">关于</a>
+  <nav class="main" id="nav">
+    <a data-v="home" onclick="go('home')">首页</a>
+    <a data-v="cats" onclick="go('cats')">分类</a>
+    <a data-v="arch" onclick="go('arch')">归档</a>
+    <a data-v="about" onclick="go('about')">关于我</a>
   </nav>
-
-  <article>
-    <h2><a href="#">第一篇文章</a></h2>
-    <div class="date">2026-12-14</div>
-    <p>博客建好了。以后想写什么，就往这里加。</p>
-  </article>
-
+  <main id="main"></main>
   <footer>© 2026 Rui · ooscsoo.cv</footer>
 </div>
+<script>
+const POSTS = [{"date": "2026-12-14", "cat": "随笔", "title": "博客开张", "excerpt": "折腾了好一阵子，域名、解析、证书都齐了，今天把博客挂上来。以后这里就是我的自留地，想写什么写什么，不用看谁脸色。", "body": "域名有了，站也建好了。以前总觉得建站是件麻烦事，真动手才发现，无非是几步：挑个顺眼的名字，把解析指对，剩下的就是往里填字。\n\n这里不打算写什么宏大叙事，就是记录日常：折腾的工具、踩过的坑、偶尔的感慨。写给自己看，也欢迎路过的人坐坐。"}, {"date": "2026-12-10", "cat": "折腾", "title": "免费域名的那些事", "excerpt": "这段时间收集了不少免费域名，有托管到 Cloudflare 的，有等审核的。免费的东西不一定差，关键是别把重要的东西全押在一个篮子里。", "body": "免费域名这事，玩的就是个耐心。有的秒批，有的要人工审核等几周；有的条款写着长期不解析会被回收，所以每个域名都得挂个能打开的页面保活。\n\n我的原则：不绑支付、实付不是零就不提交。名字纯字母、越短越好。剩下的，交给时间。"}, {"date": "2026-12-05", "cat": "随笔", "title": "慢慢来", "excerpt": "很多事情急不得。审核要等，证书要等，连签到都要一天一天攒。", "body": "以前总想着一步到位，后来发现大多数事情都是等出来的。域名审核等几周，证书签发等几天，论坛等级一天天刷。\n\n急也没用，不如把能做的先做完，然后安心等。"}, {"date": "2026-11-28", "cat": "折腾", "title": "论坛日常", "excerpt": "每天签到、看看新帖、随手点个赞。混论坛的乐趣，一半在信息，一半在人气。", "body": "几个论坛每天固定动作：签到、浏览、点赞。不发帖不回帖，就安安静静看。\n\n信息差很多时候就藏在帖子里，谁先看到谁占便宜。保持每天看的习惯，比临时抱佛脚强。"}, {"date": "2026-11-20", "cat": "生活", "title": "冬日随记", "excerpt": "天冷了，猫倒是睡得更香了。", "body": "冬天适合窝着。泡杯热茶，看看窗外，什么都不想。\n\n猫找了个最暖和的地方蜷着，一睡一下午。羡慕这种说睡就睡的本事。"}, {"date": "2026-11-12", "cat": "折腾", "title": "工具不在多，顺手就行", "excerpt": "试过很多工具，最后留下来的就那么几个。", "body": "新工具层出不穷，每个都说自己好。试一圈下来，真正天天用的还是那几个老伙计。\n\n顺手比功能多重要。能把一件事做利索，就是好工具。"}, {"date": "2026-11-01", "cat": "随笔", "title": "写在前面", "excerpt": "这个博客的由来，和一点小小的打算。", "body": "一直想有个自己的地方写东西，不用注册、不用审核、不用担心哪天号没了。\n\n打算很简单：有空就写，没空就放着。它在那里，就够了。"}];
+const main = document.getElementById('main');
+function setNav(v){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));}
+function postItem(p,i){return `<article class="post"><div class="meta">${p.date} · <span class="cat" onclick="go('cats','${p.cat}')">${p.cat}</span></div><h2><a onclick="openPost(${i})">${p.title}</a></h2><p>${p.excerpt}</p><span class="more" onclick="openPost(${i})">继续阅读 →</span></article>`;}
+function go(v,arg){
+  setNav(v); window.scrollTo(0,0);
+  if(v==='home'){ main.innerHTML = POSTS.map(postItem).join(''); }
+  else if(v==='cats'){
+    const cats=[...new Set(POSTS.map(p=>p.cat))];
+    const cur=arg||cats[0];
+    main.innerHTML = `<div class="cats">${cats.map(c=>`<span class="${c===cur?'on':''}" onclick="go('cats','${c}')">${c}</span>`).join('')}</div>` +
+      POSTS.map((p,i)=>[p,i]).filter(([p])=>p.cat===cur).map(([p,i])=>postItem(p,i)).join('');
+  }
+  else if(v==='arch'){
+    const years={};
+    POSTS.forEach((p,i)=>{const y=p.date.slice(0,4);(years[y]=years[y]||[]).push([p,i]);});
+    main.innerHTML = `<div class="arch">${Object.keys(years).sort().reverse().map(y=>`<h3>${y} 年</h3><ul>${years[y].map(([p,i])=>`<li><span class="d">${p.date.slice(5)}</span><a onclick="openPost(${i})">${p.title}</a></li>`).join('')}</ul>`).join('')}</div>`;
+  }
+  else if(v==='about'){
+    main.innerHTML = `<div class="about"><p>你好，我是 Rui。</p><p>喜欢折腾域名、工具和各种小玩意儿，也喜欢安安静静看论坛。这个博客是我的自留地，记录日常和折腾的心得。</p><p>写得不多，但都是真的。路过的话，坐坐再走。</p></div>`;
+  }
+}
+function openPost(i){
+  const p=POSTS[i]; setNav(''); window.scrollTo(0,0);
+  main.innerHTML = `<article class="full"><div class="meta">${p.date} · <span class="cat" onclick="go('cats','${p.cat}')">${p.cat}</span></div><h2>${p.title}</h2><div class="body">${p.body.split('\n\n').map(t=>`<p>${t}</p>`).join('')}</div><span class="back" onclick="go('home')">← 返回首页</span></article>`;
+}
+go('home');
+</script>
 </body>
 </html>
